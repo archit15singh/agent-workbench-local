@@ -16,16 +16,19 @@ CONTEXT_FIELDS = {
 PROMPTS = {
     "researcher": (
         "Identify constraints, assumptions, and a practical approach. "
-        "Use the supplied brief and prior notes. Identify facts that still need research."
+        "Use the supplied brief and prior notes. Write at most five short bullets."
     ),
     "developer": (
         "Return the finished text artifact only. Follow the task and include each required "
         "literal exactly as given. Use relevant findings from the researcher."
     ),
-    "reviewer": "Review the draft against the task. Name concrete omissions and correctness issues.",
+    "reviewer": (
+        "Review the draft against the task. List at most three concrete issues. "
+        "If there are none, say so in one sentence."
+    ),
     "evaluator": (
         "Summarize what the automatic checks established and which review concerns remain. "
-        "Use the recorded result without changing it."
+        "Use the recorded result without changing it. Write at most three short sentences."
     ),
     "memory": (
         "Write one short reusable lesson for similar tasks. Exclude the original brief, "

@@ -25,6 +25,16 @@ def format_inputs(inputs):
     return "\n\n".join(sections)
 
 
+def ollama_content(model, message):
+    content = message["content"]
+    if model.split(":", 1)[0] == "qwen3" and isinstance(content, str) and not message.get("thinking"):
+        # Some Qwen3 templates prefill the opening tag and emit the closing tag in content.
+        _, separator, answer = content.partition("\n</think>\n")
+        if separator:
+            return answer
+    return content
+
+
 class Ollama:
     def __init__(self, url, model, context, output_tokens, timeout):
         self.url = url.rstrip("/") + "/api/chat"
@@ -53,7 +63,7 @@ class Ollama:
                 data = json.load(reply)
             if not data.get("done") or data.get("done_reason") == "length":
                 raise InferenceError("incomplete model output; check the context and output limits")
-            return response(data["message"]["content"], f"ollama/{self.model}", started,
+            return response(ollama_content(self.model, data["message"]), f"ollama/{self.model}", started,
                             prompt_tokens=data.get("prompt_eval_count"),
                             output_tokens=data.get("eval_count"))
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:

@@ -126,11 +126,13 @@ with store.worker_lock():
             def do_POST(self):
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 requests.append((self.path, body))
+                reason = "length" if len(requests) == 1 else "stop"
                 self.send_response(200)
                 self.end_headers()
                 self.wfile.write(json.dumps({
-                    "message": {"content": "Verify by restoring one file."}, "done": True,
-                    "done_reason": "stop", "prompt_eval_count": 12, "eval_count": 7,
+                    "message": {"content": "Draft reasoning.\n</think>\n\nVerify by restoring one file."},
+                    "done": True,
+                    "done_reason": reason, "prompt_eval_count": 12, "eval_count": 7,
                 }).encode())
 
             def log_message(self, *_):
@@ -147,17 +149,19 @@ with store.worker_lock():
             thread.start()
             try:
                 job = cli("submit", "--task", "Backup notes", "--require", "restoring", "--scope", "home")
-                cli("work", "--url", f"http://127.0.0.1:{server.server_port}")
+                cli("work", "--url", f"http://127.0.0.1:{server.server_port}", "--retry-delay", "0")
                 self.assertEqual(cli("artifact", job), "Verify by restoring one file.")
                 self.assertEqual(json.loads(cli("show", job))["state"], "succeeded")
             finally:
                 server.shutdown()
                 thread.join()
 
-        self.assertEqual(len(requests), 5)
+        self.assertEqual(len(requests), 6)
+        self.assertEqual(requests[0], requests[1])
         self.assertTrue(all(path == "/api/chat" for path, _ in requests))
         self.assertEqual({body["model"] for _, body in requests}, {"qwen3:4b"})
         self.assertEqual({body["options"]["num_ctx"] for _, body in requests}, {4096})
+        self.assertEqual({body["options"]["num_predict"] for _, body in requests}, {1024})
         self.assertEqual(len({body["messages"][0]["content"] for _, body in requests}), 5)
         self.assertTrue(all(len(body["messages"]) == 2 for _, body in requests))
 

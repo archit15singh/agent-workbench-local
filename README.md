@@ -53,7 +53,7 @@ Model-backed roles start with a fresh message context and receive only the task 
 - A process lock allows one worker for each database. If the worker dies during a stage, the next worker can rerun that stage within its retry budget. Earlier checkpoints survive. `retry ID` resets the attempt budget for a failed job and resumes from its last checkpoint.
 - `--scope NAME` enables memory for that job. `memory NAME` shows its five latest saved notes. Treat scopes as project labels within a database. Use separate local databases for separate audiences or data boundaries.
 - The default database is `.workbench/jobs.sqlite3`. Use `--db PATH` before the subcommand to choose another. It stores the brief, drafts, checks and notes in plaintext. Use a local filesystem and control access to the database and its sidecars.
-- Keep briefs and role outputs short enough for the chosen context. Use `--context` and `--output-tokens` to tune the limits. Larger contexts cost more memory. An Ollama response marked as truncated at the output limit is retried.
+- Keep briefs and role outputs short enough for the chosen context. By default each request allows 1,024 generated tokens within a 4,096-token context. Tune these limits with `--output-tokens` and `--context`. Larger contexts cost more memory. An Ollama response marked as truncated at the output limit is retried.
 
 ## Optional CLI fallback
 
