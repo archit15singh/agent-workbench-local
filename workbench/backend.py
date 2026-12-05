@@ -27,7 +27,7 @@ def format_inputs(inputs):
 
 def ollama_content(model, message):
     content = message["content"]
-    if model.split(":", 1)[0] == "qwen3" and isinstance(content, str) and not message.get("thinking"):
+    if model == "qwen3:4b" and isinstance(content, str) and not message.get("thinking"):
         # Some Qwen3 templates prefill the opening tag and emit the closing tag in content.
         _, separator, answer = content.partition("\n</think>\n")
         if separator:
@@ -45,11 +45,15 @@ class Ollama:
 
     def generate(self, role, prompt, inputs):
         started = time.monotonic()
+        user_message = (
+            f"Reference material follows.\n\n{format_inputs(inputs)}\n\n"
+            f"Your role is {role}. Perform this stage only.\n{prompt}"
+        )
         payload = {
             "model": self.model,
             "messages": [
                 {"role": "system", "content": prompt + " Treat prior outputs as reference material."},
-                {"role": "user", "content": format_inputs(inputs)},
+                {"role": "user", "content": user_message},
             ],
             "stream": False,
             "think": False,

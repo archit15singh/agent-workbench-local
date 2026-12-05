@@ -8,7 +8,7 @@ from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from workbench.backend import CliFallback, Demo, InferenceError, Ollama
+from workbench.backend import CliFallback, Demo, InferenceError, ollama_content
 from workbench.store import Store, WorkerBusy
 from workbench.worker import ROLES, work
 
@@ -119,6 +119,11 @@ with store.worker_lock():
         self.assertEqual(metrics["backend"], "cli-fallback")
         self.assertEqual(metrics["primary_error"], "temporary error")
 
+    def test_base_qwen_template_reasoning_is_not_part_of_the_answer(self):
+        message = {"content": "Draft reasoning.\n</think>\nVerify by restoring one file."}
+        self.assertEqual(ollama_content("qwen3:4b", message), "Verify by restoring one file.")
+        self.assertEqual(ollama_content("qwen3:4b-instruct", message), message["content"])
+
     def test_cli_runs_pipeline_against_ollama_protocol(self):
         requests = []
 
@@ -130,7 +135,7 @@ with store.worker_lock():
                 self.send_response(200)
                 self.end_headers()
                 self.wfile.write(json.dumps({
-                    "message": {"content": "Draft reasoning.\n</think>\n\nVerify by restoring one file."},
+                    "message": {"content": "Verify by restoring one file."},
                     "done": True,
                     "done_reason": reason, "prompt_eval_count": 12, "eval_count": 7,
                 }).encode())
@@ -159,11 +164,14 @@ with store.worker_lock():
         self.assertEqual(len(requests), 6)
         self.assertEqual(requests[0], requests[1])
         self.assertTrue(all(path == "/api/chat" for path, _ in requests))
-        self.assertEqual({body["model"] for _, body in requests}, {"qwen3:4b"})
+        self.assertEqual({body["model"] for _, body in requests}, {"qwen3:4b-instruct"})
         self.assertEqual({body["options"]["num_ctx"] for _, body in requests}, {4096})
         self.assertEqual({body["options"]["num_predict"] for _, body in requests}, {1024})
         self.assertEqual(len({body["messages"][0]["content"] for _, body in requests}), 5)
         self.assertTrue(all(len(body["messages"]) == 2 for _, body in requests))
+        for (_, body), role in zip(requests, ("researcher", "researcher", "developer",
+                                              "reviewer", "evaluator", "memory"), strict=True):
+            self.assertIn(f"Your role is {role}.", body["messages"][1]["content"])
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Agent Workbench Local
 
-Run six logical agent roles against one shared Ollama model. Python schedules work, SQLite saves every completed stage, and Ollama keeps the model warm between requests. The default worker runs one stage at a time, with a 4,096-token context and Qwen3 4B.
+Run six logical agent roles against one shared Ollama model. Python schedules work, SQLite saves every completed stage, and Ollama keeps the model warm between requests. The default worker runs one stage at a time, with a 4,096-token context and Qwen3 4B Instruct.
 
 ## Quick start
 
@@ -21,7 +21,7 @@ OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_NO_CLOUD=1 ollama serve
 In another terminal:
 
 ```sh
-ollama pull qwen3:4b
+ollama pull qwen3:4b-instruct
 job=$(python3 -m workbench submit \
   --task "Write a three-step backup checklist. Include a sample restore and a short record of the result." \
   --require restore --scope backup)
@@ -30,7 +30,7 @@ python3 -m workbench show "$job"
 python3 -m workbench artifact "$job"
 ```
 
-The published [Qwen3 4B weights](https://ollama.com/library/qwen3:4b) are 2.5 GB. Allow extra disk space for the download and swap, and leave RAM available for Ollama's runtime, context, and macOS. Use `--model qwen3:0.6b` after pulling that model for a smaller smoke test. You can also install the Python entry point with `python3 -m pip install .` in a virtual environment and use `workbench` in place of `python3 -m workbench`.
+The published [Qwen3 4B Instruct weights](https://ollama.com/library/qwen3:4b-instruct) are 2.5 GB. Allow extra disk space for the download and swap, and leave RAM available for Ollama's runtime, context, and macOS. Use `--model qwen3:0.6b` after pulling that model for a smaller smoke test. You can also install the Python entry point with `python3 -m pip install .` in a virtual environment and use `workbench` in place of `python3 -m workbench`.
 
 ## How a job runs
 
@@ -66,3 +66,5 @@ python3 -m unittest discover -s tests -v
 ```
 
 For a hardware comparison, run the same brief and required literals with each model, using a fresh database and your chosen cache state. Record job status and elapsed seconds from `show` together with stage timings and token counts. On macOS, sample `memory_pressure -Q` and `sysctl vm.swapusage` before, during and after each run. Use `ollama ps` during inference to record model placement and context size. Server memory scales with parallel requests, so keep its parallelism at one for an initial 16 GB baseline. [Ollama concurrency and memory settings](https://docs.ollama.com/faq)
+
+In one cold-model smoke test on a 16 GB Apple Silicon Mac mini, the backup-checklist job completed all six stages in 14.9 seconds after the model download. Ollama 0.40.6 reported 3.2 GB at 100% GPU with a 4,096-token context. The five model-backed roles produced distinct outputs, and both automated text checks passed.

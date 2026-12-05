@@ -80,7 +80,7 @@ def parser():
     worker.add_argument("--watch", action="store_true", help="wait for future jobs and retries")
     worker.add_argument("--retry-delay", type=nonnegative, default=2)
     worker.add_argument("--url", default=os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434"))
-    worker.add_argument("--model", default="qwen3:4b")
+    worker.add_argument("--model", default="qwen3:4b-instruct")
     worker.add_argument("--context", type=positive_int, default=4096)
     worker.add_argument("--output-tokens", type=positive_int, default=1024)
     worker.add_argument("--timeout", type=positive_int, default=180)
