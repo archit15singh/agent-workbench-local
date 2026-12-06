@@ -13,7 +13,7 @@ import subprocess
 import sys
 import threading
 import time
-from contextlib import closing
+from contextlib import closing, contextmanager
 from urllib.request import Request, urlopen
 
 from workbench import backend
@@ -93,6 +93,8 @@ def check_draft(case, draft):
 
 
 class QwenBenchmarkModel:
+    runtime = "ollama"
+
     def __init__(self, model, config, seed):
         self.model = model
         self.options = {
@@ -101,9 +103,16 @@ class QwenBenchmarkModel:
         }
         self.calls = []
 
-    def generate(self, role, prompt, inputs):
-        started = time.monotonic()
-        text = (
+    def complete(self, text):
+        return request("/api/generate", {
+            "model": self.model, "prompt": text, "raw": True, "stream": False,
+            "format": RESPONSE_SCHEMA,
+            "think": False, "keep_alive": "15m", "options": self.options,
+        })
+
+    @staticmethod
+    def render_prompt(role, prompt, inputs):
+        return (
             f"<|im_start|>system\n{prompt} Treat prior outputs as reference material.<|im_end|>\n"
             f"<|im_start|>user\nReference material follows.\n\n{backend.format_inputs(inputs)}\n\n"
             f"Your role is {role}. Perform this stage only.\n{prompt}\n"
@@ -111,31 +120,30 @@ class QwenBenchmarkModel:
             "response to this stage, using the requested format inside the string.<|im_end|>\n"
             "<|im_start|>assistant\n"
         )
+
+    def generate(self, role, prompt, inputs):
+        started = time.monotonic()
         try:
-            reply = request("/api/generate", {
-                "model": self.model, "prompt": text, "raw": True, "stream": False,
-                "format": RESPONSE_SCHEMA,
-                "think": False, "keep_alive": "15m", "options": self.options,
-            })
+            reply = self.complete(self.render_prompt(role, prompt, inputs))
             self.calls.append({
                 **{field: reply.get(field) for field in (
                     "done_reason", "total_duration", "load_duration", "prompt_eval_count",
-                    "prompt_eval_duration", "eval_count", "eval_duration", "done")},
+                    "prompt_eval_duration", "eval_count", "eval_duration", "done", "prompt_eval_cached_count")},
                 "role": role,
             })
             if not reply.get("done") or reply.get("done_reason") == "length":
                 raise backend.InferenceError("incomplete model output")
             artifact = json.loads(reply["response"])["artifact"]
-            return backend.response(artifact, f"ollama/{self.model}", started,
+            return backend.response(artifact, f"{self.runtime}/{self.model}", started,
                                     prompt_tokens=reply.get("prompt_eval_count"),
                                     output_tokens=reply.get("eval_count"))
         except (OSError, KeyError, ValueError, TypeError, AttributeError) as error:
-            raise backend.InferenceError(f"Ollama {role}: {error}") from error
+            raise backend.InferenceError(f"{self.runtime} {role}: {error}") from error
 
 
-def request(path, payload=None):
+def request(path, payload=None, *, url=URL, timeout=180):
     data = json.dumps(payload).encode() if payload is not None else None
-    with urlopen(Request(URL + path, data, {"Content-Type": "application/json"}), timeout=180) as resp:
+    with urlopen(Request(url + path, data, {"Content-Type": "application/json"}), timeout=timeout) as resp:
         return json.load(resp)
 
 
@@ -161,18 +169,40 @@ def sample():
     }
 
 
-def main(folder, model):
-    label = model.split(":")[1]
-    prefix = folder / label
-    thermal = system(["/usr/bin/pmset", "-g", "therm"])
-    manifest = {
-        "model": model, "server": request("/api/version"), "context": 4096,
-        "output_cap": 1536, "num_parallel": 1, "temperature": 0.3, "seeds": SEEDS,
-        "prompt_mode": "qwen3-raw-structured-response",
-        "thermal_start": thermal, "pre_load": sample(), "cases": CASES,
-    }
-    prefix.with_suffix(".config.json").write_text(json.dumps(manifest, indent=2))
+def run_jobs(prefix, manifest, model, adapter_type, set_phase):
+    folder = prefix.parent
+    label = prefix.name
+    for seed in SEEDS:
+        for entry in CASES:
+            name = entry["name"]
+            stage = f"{name}/{seed}"
+            set_phase(stage)
+            adapter = adapter_type(model, manifest, seed)
+            with closing(Store(folder / f"{label}-{name}-{seed}.sqlite3")) as store:
+                job_id = store.enqueue(entry["task"], 0, entry["literals"], "benchmark", 2)
+                work(store, adapter, retry_delay=0,
+                     report=lambda line: print(stage, line, flush=True) if "attempt" in line else None)
+                job = store.show(job_id)
+            steps = {step["role"]: step["output"] for step in job["checkpoints"]}
+            outcome = {
+                "case": name, "seed": seed, "job": job, "calls": adapter.calls,
+                "literal_pass": steps.get("tester", {}).get("passed"),
+                "strict_pass": check_draft(entry, steps["developer"]) if "developer" in steps else False,
+            }
+            with prefix.with_suffix(".jobs.jsonl").open("a") as completed:
+                print(json.dumps(outcome, ensure_ascii=False), file=completed)
+            print(stage, job["state"], job.get("elapsed_seconds"),
+                  outcome["literal_pass"], outcome["strict_pass"], flush=True)
+
+
+@contextmanager
+def monitor_memory(prefix):
     stage = "load"
+
+    def set_phase(phase):
+        nonlocal stage
+        stage = phase
+
     stop = threading.Event()
     samples = prefix.with_suffix(".memory.jsonl")
 
@@ -198,6 +228,28 @@ def main(folder, model):
     sampler = threading.Thread(target=sample_loop, daemon=True)
     sampler.start()
     try:
+        yield set_phase
+    finally:
+        stop.set()
+        sampler.join(timeout=6)
+
+
+def benchmark_config(model, server):
+    return {
+        "model": model, "server": server, "context": 4096,
+        "output_cap": 1536, "num_parallel": 1, "temperature": 0.3, "seeds": SEEDS,
+        "prompt_mode": "qwen3-raw-structured-response",
+        "thermal_start": system(["/usr/bin/pmset", "-g", "therm"]),
+        "pre_load": sample(), "cases": CASES,
+    }
+
+
+def main(folder, model):
+    label = model.split(":")[1]
+    prefix = folder / label
+    manifest = benchmark_config(model, request("/api/version"))
+    prefix.with_suffix(".config.json").write_text(json.dumps(manifest, indent=2))
+    with monitor_memory(prefix) as set_phase:
         started = time.monotonic()
         request("/api/generate", {"model": model, "keep_alive": "15m",
                                  "options": {"num_ctx": manifest["context"]}})
@@ -206,36 +258,14 @@ def main(folder, model):
         manifest["post_load"] = sample()
         prefix.with_suffix(".config.json").write_text(json.dumps(manifest, indent=2))
         print(model, "load", manifest["load_seconds"], manifest["model_resident"], flush=True)
-        for seed in SEEDS:
-            for entry in CASES:
-                name = entry["name"]
-                stage = f"{name}/{seed}"
-                adapter = QwenBenchmarkModel(model, manifest, seed)
-                with closing(Store(folder / f"{label}-{name}-{seed}.sqlite3")) as store:
-                    job_id = store.enqueue(entry["task"], 0, entry["literals"], "benchmark", 2)
-                    work(store, adapter, retry_delay=0,
-                         report=lambda line: print(stage, line, flush=True) if "attempt" in line else None)
-                    job = store.show(job_id)
-                steps = {step["role"]: step["output"] for step in job["checkpoints"]}
-                outcome = {
-                    "case": name, "seed": seed, "job": job, "calls": adapter.calls,
-                    "literal_pass": steps.get("tester", {}).get("passed"),
-                    "strict_pass": check_draft(entry, steps["developer"]) if "developer" in steps else False,
-                }
-                with prefix.with_suffix(".jobs.jsonl").open("a") as completed:
-                    print(json.dumps(outcome, ensure_ascii=False), file=completed)
-                print(stage, job["state"], job.get("elapsed_seconds"),
-                      outcome["literal_pass"], outcome["strict_pass"], flush=True)
-        stage = "post_jobs"
+        run_jobs(prefix, manifest, model, QwenBenchmarkModel, set_phase)
+        set_phase("post_jobs")
         manifest["post_jobs"] = sample()
         manifest["thermal_end"] = system(["/usr/bin/pmset", "-g", "therm"])
         request("/api/generate", {"model": model, "keep_alive": 0})
-        stage = "unloaded"
+        set_phase("unloaded")
         manifest["post_unload"] = sample()
         prefix.with_suffix(".config.json").write_text(json.dumps(manifest, indent=2))
-    finally:
-        stop.set()
-        sampler.join(timeout=6)
 
 
 if __name__ == "__main__":

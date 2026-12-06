@@ -64,6 +64,7 @@ def summarize(folder, label):
         "median_job_seconds": rounded(median(durations)) if durations else None,
         "job_seconds_range": [min(durations), max(durations)] if durations else None,
         "total_job_seconds": rounded(sum(durations)),
+        "evaluated_output_tokens": sum(call.get("eval_count") or 0 for call in calls),
         "pooled_eval_tokens_per_second": (
             rounded(10**9 * sum(call["eval_count"] for call in complete)
                     / sum(call["eval_duration"] for call in complete)) if complete else None

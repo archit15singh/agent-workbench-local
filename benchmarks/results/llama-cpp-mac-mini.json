@@ -1,0 +1,778 @@
+{
+  "hardware": {
+    "machine": "Apple M6 Mac mini",
+    "ram_gib": 16,
+    "macos": "27.0.1"
+  },
+  "benchmark": {
+    "context_tokens": 4096,
+    "stage_output_cap": 1536,
+    "parallel_requests": 1,
+    "temperature": 0.3,
+    "seeds": [
+      42,
+      314
+    ],
+    "models": {
+      "qwen3:4b": {
+        "quantization": "Q4_K_M",
+        "sha256": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+        "bytes": 2497280480
+      },
+      "qwen3:8b": {
+        "quantization": "Q4_K_M",
+        "sha256": "a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f",
+        "bytes": 5225374496
+      }
+    },
+    "runs": {
+      "llama.cpp/4b": {
+        "jobs": 12,
+        "planned": 12,
+        "literal_pass": 11,
+        "strict_pass": 6,
+        "states": {
+          "succeeded": 11,
+          "rejected": 1
+        },
+        "load_seconds": 13.424,
+        "quantization": null,
+        "resident_bytes": null,
+        "gpu_bytes": null,
+        "median_job_seconds": 6.7,
+        "job_seconds_range": [
+          5.373,
+          42.269
+        ],
+        "total_job_seconds": 115.67,
+        "evaluated_output_tokens": 4326,
+        "pooled_eval_tokens_per_second": 43.86,
+        "call_reasons": {
+          "stop": 59
+        },
+        "memory": {
+          "minimum_free_pct": 48,
+          "median_free_pct": 49.5,
+          "before_free_pct": 73,
+          "before_swap_used_mib": 9197.94,
+          "peak_swap_used_mib": 9197.94,
+          "after_swap_used_mib": 9189.94,
+          "swap_out_mib": 0.0,
+          "swap_in_mib": 2.75,
+          "pressure_samples": {
+            "1": 126
+          },
+          "minimum_startup_disk_free_mib": 32360.2
+        },
+        "by_case": {
+          "backup": [
+            {
+              "seed": 42,
+              "seconds": 8.93,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            },
+            {
+              "seed": 314,
+              "seconds": 6.886,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            }
+          ],
+          "invoice": [
+            {
+              "seed": 42,
+              "seconds": 6.024,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            },
+            {
+              "seed": 314,
+              "seconds": 5.373,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            }
+          ],
+          "csv-stock": [
+            {
+              "seed": 42,
+              "seconds": 5.844,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            },
+            {
+              "seed": 314,
+              "seconds": 5.987,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            }
+          ],
+          "routing": [
+            {
+              "seed": 42,
+              "seconds": 6.607,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            },
+            {
+              "seed": 314,
+              "seconds": 6.784,
+              "state": "rejected",
+              "literal_pass": false,
+              "strict_pass": false
+            }
+          ],
+          "order": [
+            {
+              "seed": 42,
+              "seconds": 6.872,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            },
+            {
+              "seed": 314,
+              "seconds": 6.522,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            }
+          ],
+          "time-slots": [
+            {
+              "seed": 42,
+              "seconds": 42.269,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            },
+            {
+              "seed": 314,
+              "seconds": 7.57,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            }
+          ]
+        },
+        "server_version": "version: 1.1.1-dev (build 13024, commit 2ed8d0971)\nbuilt with AppleClang 21.0.0.21000101 for Darwin arm64",
+        "slowest_stage": {
+          "case": "time-slots",
+          "seed": 42,
+          "role": "reviewer",
+          "evaluated_output_tokens": 1384,
+          "decode_seconds": 31.483
+        }
+      },
+      "Ollama/4b": {
+        "jobs": 12,
+        "planned": 12,
+        "literal_pass": 11,
+        "strict_pass": 6,
+        "states": {
+          "succeeded": 11,
+          "rejected": 1
+        },
+        "load_seconds": 0.809,
+        "quantization": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M"
+        },
+        "resident_bytes": 3181631242,
+        "gpu_bytes": 3181631242,
+        "median_job_seconds": 6.76,
+        "job_seconds_range": [
+          5.389,
+          43.854
+        ],
+        "total_job_seconds": 121.08,
+        "evaluated_output_tokens": 4326,
+        "pooled_eval_tokens_per_second": 40.72,
+        "call_reasons": {
+          "stop": 59
+        },
+        "memory": {
+          "minimum_free_pct": 51,
+          "median_free_pct": 51,
+          "before_free_pct": 70,
+          "before_swap_used_mib": 9189.94,
+          "peak_swap_used_mib": 9189.94,
+          "after_swap_used_mib": 9189.94,
+          "swap_out_mib": 0.0,
+          "swap_in_mib": 3.81,
+          "pressure_samples": {
+            "1": 119
+          },
+          "minimum_startup_disk_free_mib": 32853.2
+        },
+        "by_case": {
+          "backup": [
+            {
+              "seed": 42,
+              "seconds": 7.889,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            },
+            {
+              "seed": 314,
+              "seconds": 6.528,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            }
+          ],
+          "invoice": [
+            {
+              "seed": 42,
+              "seconds": 6.263,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            },
+            {
+              "seed": 314,
+              "seconds": 5.613,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            }
+          ],
+          "csv-stock": [
+            {
+              "seed": 42,
+              "seconds": 12.147,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            },
+            {
+              "seed": 314,
+              "seconds": 5.389,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            }
+          ],
+          "routing": [
+            {
+              "seed": 42,
+              "seconds": 6.182,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            },
+            {
+              "seed": 314,
+              "seconds": 6.989,
+              "state": "rejected",
+              "literal_pass": false,
+              "strict_pass": false
+            }
+          ],
+          "order": [
+            {
+              "seed": 42,
+              "seconds": 7.179,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            },
+            {
+              "seed": 314,
+              "seconds": 5.58,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            }
+          ],
+          "time-slots": [
+            {
+              "seed": 42,
+              "seconds": 43.854,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            },
+            {
+              "seed": 314,
+              "seconds": 7.467,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            }
+          ]
+        },
+        "server_version": "0.40.6",
+        "slowest_stage": {
+          "case": "time-slots",
+          "seed": 42,
+          "role": "reviewer",
+          "evaluated_output_tokens": 1384,
+          "decode_seconds": 32.272
+        }
+      },
+      "llama.cpp/8b": {
+        "jobs": 12,
+        "planned": 12,
+        "literal_pass": 12,
+        "strict_pass": 7,
+        "states": {
+          "succeeded": 12
+        },
+        "load_seconds": 4.125,
+        "quantization": null,
+        "resident_bytes": null,
+        "gpu_bytes": null,
+        "median_job_seconds": 12.92,
+        "job_seconds_range": [
+          6.922,
+          19.941
+        ],
+        "total_job_seconds": 154.86,
+        "evaluated_output_tokens": 3388,
+        "pooled_eval_tokens_per_second": 25.95,
+        "call_reasons": {
+          "stop": 60
+        },
+        "memory": {
+          "minimum_free_pct": 34,
+          "median_free_pct": 35,
+          "before_free_pct": 71,
+          "before_swap_used_mib": 9189.94,
+          "peak_swap_used_mib": 9189.94,
+          "after_swap_used_mib": 9189.94,
+          "swap_out_mib": 0.0,
+          "swap_in_mib": 0.75,
+          "pressure_samples": {
+            "1": 157
+          },
+          "minimum_startup_disk_free_mib": 32862.6
+        },
+        "by_case": {
+          "backup": [
+            {
+              "seed": 42,
+              "seconds": 17.599,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            },
+            {
+              "seed": 314,
+              "seconds": 10.949,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            }
+          ],
+          "invoice": [
+            {
+              "seed": 42,
+              "seconds": 15.264,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            },
+            {
+              "seed": 314,
+              "seconds": 14.487,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            }
+          ],
+          "csv-stock": [
+            {
+              "seed": 42,
+              "seconds": 6.922,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            },
+            {
+              "seed": 314,
+              "seconds": 7.653,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            }
+          ],
+          "routing": [
+            {
+              "seed": 42,
+              "seconds": 13.224,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            },
+            {
+              "seed": 314,
+              "seconds": 12.625,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            }
+          ],
+          "order": [
+            {
+              "seed": 42,
+              "seconds": 11.988,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            },
+            {
+              "seed": 314,
+              "seconds": 10.089,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            }
+          ],
+          "time-slots": [
+            {
+              "seed": 42,
+              "seconds": 14.118,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            },
+            {
+              "seed": 314,
+              "seconds": 19.941,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            }
+          ]
+        },
+        "server_version": "version: 1.1.1-dev (build 13024, commit 2ed8d0971)\nbuilt with AppleClang 21.0.0.21000101 for Darwin arm64",
+        "slowest_stage": {
+          "case": "time-slots",
+          "seed": 314,
+          "role": "researcher",
+          "evaluated_output_tokens": 229,
+          "decode_seconds": 9.602
+        }
+      },
+      "Ollama/8b": {
+        "jobs": 12,
+        "planned": 12,
+        "literal_pass": 12,
+        "strict_pass": 7,
+        "states": {
+          "succeeded": 12
+        },
+        "load_seconds": 1.088,
+        "quantization": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "8.2B",
+          "quantization_level": "Q4_K_M"
+        },
+        "resident_bytes": 5076072529,
+        "gpu_bytes": 5076072529,
+        "median_job_seconds": 13.15,
+        "job_seconds_range": [
+          6.709,
+          18.778
+        ],
+        "total_job_seconds": 155.86,
+        "evaluated_output_tokens": 3388,
+        "pooled_eval_tokens_per_second": 24.91,
+        "call_reasons": {
+          "stop": 60
+        },
+        "memory": {
+          "minimum_free_pct": 28,
+          "median_free_pct": 32,
+          "before_free_pct": 69,
+          "before_swap_used_mib": 9189.94,
+          "peak_swap_used_mib": 9189.94,
+          "after_swap_used_mib": 9189.94,
+          "swap_out_mib": 0.0,
+          "swap_in_mib": 0.75,
+          "pressure_samples": {
+            "1": 155
+          },
+          "minimum_startup_disk_free_mib": 32861.5
+        },
+        "by_case": {
+          "backup": [
+            {
+              "seed": 42,
+              "seconds": 17.312,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            },
+            {
+              "seed": 314,
+              "seconds": 10.816,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            }
+          ],
+          "invoice": [
+            {
+              "seed": 42,
+              "seconds": 16.624,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            },
+            {
+              "seed": 314,
+              "seconds": 14.073,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            }
+          ],
+          "csv-stock": [
+            {
+              "seed": 42,
+              "seconds": 7.714,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            },
+            {
+              "seed": 314,
+              "seconds": 6.709,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            }
+          ],
+          "routing": [
+            {
+              "seed": 42,
+              "seconds": 13.903,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            },
+            {
+              "seed": 314,
+              "seconds": 12.352,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            }
+          ],
+          "order": [
+            {
+              "seed": 42,
+              "seconds": 12.399,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            },
+            {
+              "seed": 314,
+              "seconds": 10.14,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": true
+            }
+          ],
+          "time-slots": [
+            {
+              "seed": 42,
+              "seconds": 15.036,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            },
+            {
+              "seed": 314,
+              "seconds": 18.778,
+              "state": "succeeded",
+              "literal_pass": true,
+              "strict_pass": false
+            }
+          ]
+        },
+        "server_version": "0.40.6",
+        "slowest_stage": {
+          "case": "time-slots",
+          "seed": 314,
+          "role": "researcher",
+          "evaluated_output_tokens": 229,
+          "decode_seconds": 9.022
+        }
+      }
+    },
+    "checkpoint_matches": {
+      "4b": {
+        "identical_role_outputs": 12,
+        "jobs": 12
+      },
+      "8b": {
+        "identical_role_outputs": 12,
+        "jobs": 12
+      }
+    },
+    "llama_cpp_arm64_archive_sha256": "275b536fe986487c7f69520e4f1e7296069da98a462576ff74ea340c4ab42ad1"
+  },
+  "quantization": {
+    "runtime": "llama.cpp build 13024",
+    "source": "ggml-org/Qwen3-0.6B-GGUF",
+    "source_revision": "afe8ad3577aa22500b3cd1c880f153b3b0e1cae8",
+    "tokenizer": "Qwen/Qwen3-0.6B",
+    "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "size_reduction_pct": 67.92,
+    "elapsed_seconds": 11.59,
+    "maximum_rss_bytes": 1207517184,
+    "host_samples": {
+      "before": [
+        "vm.swapusage: total = 10496.00M  used = 9189.94M  free = 1306.06M  (encrypted)",
+        "kern.memorystatus_vm_pressure_level: 1"
+      ],
+      "after": [
+        "vm.swapusage: total = 10496.00M  used = 9189.94M  free = 1306.06M  (encrypted)",
+        "kern.memorystatus_vm_pressure_level: 1"
+      ]
+    },
+    "files": {
+      "BF16": {
+        "bytes": 1509347552,
+        "smoke": {
+          "format": "gguf",
+          "sanity": {
+            "case": "sanity",
+            "strict_pass": true,
+            "seconds": 0.201,
+            "tokens": 3,
+            "answer": "HELLO"
+          },
+          "strict_pass": 0,
+          "cases": [
+            {
+              "case": "backup",
+              "strict_pass": false,
+              "seconds": 2.361,
+              "tokens": 209,
+              "answer": "1. **1. Backup the data to a secure location**  \n   - Use a reliable backup solution (e.g., cloud storage, external drives, or a server).  \n   - Ensure the backup is stored in a location that is not accessible to unauthorized users.  \n   - Verify the backup is complete and functional.\n\n2. **2. Restore the data from the backup**  \n   - Access the backup file and use a restore tool (e.g., Windows File History, macOS Time Machine, or third-party software).  \n   - Follow the restore instructions carefully to ensure the data is restored correctly.  \n   - Confirm the restore was successful.\n\n3. **3. Verify the restored data**  \n   - After restoring, test the system to ensure all data is intact and functioning as expected.  \n   - Check for any errors or inconsistencies in the restored data.  \n   - If all data is restored successfully, the result is **PASS**.  \n   - If there is a failure, the result is **FAIL**."
+            },
+            {
+              "case": "invoice",
+              "strict_pass": false,
+              "seconds": 1.974,
+              "tokens": 176,
+              "answer": "Here's the calculation:\n\n- **Subtotal**:  \n  $ 3 \\text{ notebooks} \\times 175 \\text{ cents} + 2 \\text{ pens} \\times 249 \\text{ cents} = 525 + 498 = 1023 \\text{ cents} $\n\n- **Apply 100-cent discount**:  \n  $ 1023 - 100 = 923 \\text{ cents} $\n\n- **Delivery fee**: 50 cents\n\n- **Total**:  \n  $ 923 + 50 = 973 \\text{ cents} $\n\n### Final Answer:\n```json\n{\n  \"subtotal_cents\": 1023,\n  \"total_cents\": 973\n}\n```"
+            },
+            {
+              "case": "csv-stock",
+              "strict_pass": false,
+              "seconds": 0.189,
+              "tokens": 18,
+              "answer": "sku,available  \namber,4  \nbirch,0  \ncedar,7"
+            },
+            {
+              "case": "routing",
+              "strict_pass": false,
+              "seconds": 1.087,
+              "tokens": 34,
+              "answer": "```json\n{\n  \"B17\": \"IT\",\n  \"A04\": \"Finance\",\n  \"K12\": \"IT\"\n}\n```"
+            },
+            {
+              "case": "order",
+              "strict_pass": false,
+              "seconds": 0.239,
+              "tokens": 23,
+              "answer": "```json\n[\n  \"dispatch\",\n  \"pack\",\n  \"receive\",\n  \"pick\"\n]\n```"
+            },
+            {
+              "case": "time-slots",
+              "strict_pass": false,
+              "seconds": 0.852,
+              "tokens": 85,
+              "answer": "```json\n[\n  {\n    \"start\": \"09:00\",\n    \"end\": \"09:40\"\n  },\n  {\n    \"start\": \"10:00\",\n    \"end\": \"10:20\"\n  },\n  {\n    \"start\": \"11:25\",\n    \"end\": \"12:00\"\n  }\n]\n```"
+            }
+          ]
+        },
+        "sha256": "65a16246f5814dc0587acadcf0328186b17febf6dcaeb1b13efa9243b551d38e"
+      },
+      "Q4_K_M": {
+        "bytes": 484220128,
+        "smoke": {
+          "format": "gguf",
+          "sanity": {
+            "case": "sanity",
+            "strict_pass": true,
+            "seconds": 0.069,
+            "tokens": 3,
+            "answer": "HELLO"
+          },
+          "strict_pass": 0,
+          "cases": [
+            {
+              "case": "backup",
+              "strict_pass": false,
+              "seconds": 0.729,
+              "tokens": 140,
+              "answer": "1. **Backup the data**  \n   - Use a backup tool or service to save your data regularly.  \n   - Ensure the backup is stored in a secure location.  \n   - Include a sample restore and a one-line result:  \n     **Result: PASS**  \n\n2. **Test the backup**  \n   - Restore the backup to verify that the data is intact.  \n   - Include a sample restore and a one-line result:  \n     **Result: PASS**  \n\n3. **Verify the backup**  \n   - Confirm that the backup file is accessible and not corrupted.  \n   - Include a sample restore and a one-line result:  \n     **Result: PASS**"
+            },
+            {
+              "case": "invoice",
+              "strict_pass": false,
+              "seconds": 0.352,
+              "tokens": 49,
+              "answer": "```json\n{\n  \"subtotal_cents\": 3 * 175,\n  \"total_cents\": (3 * 175 + 2 * 249) - 100\n}\n```"
+            },
+            {
+              "case": "csv-stock",
+              "strict_pass": false,
+              "seconds": 0.293,
+              "tokens": 25,
+              "answer": "sku,available  \namber,12,8  \nbirch,4,4  \ncedar,9,2"
+            },
+            {
+              "case": "routing",
+              "strict_pass": false,
+              "seconds": 0.158,
+              "tokens": 34,
+              "answer": "```json\n{\n  \"A04\": \"IT\",\n  \"K12\": \"IT\",\n  \"B17\": \"IT\"\n}\n```"
+            },
+            {
+              "case": "order",
+              "strict_pass": false,
+              "seconds": 0.111,
+              "tokens": 23,
+              "answer": "```json\n[\n  \"dispatch\",\n  \"pack\",\n  \"receive\",\n  \"pick\"\n]\n```"
+            },
+            {
+              "case": "time-slots",
+              "strict_pass": false,
+              "seconds": 0.139,
+              "tokens": 29,
+              "answer": "```json\n{\n  \"start\": \"09:00\",\n  \"end\": \"09:40\"\n}\n```"
+            }
+          ]
+        },
+        "sha256": "eaa5b47909e6f943efed6583baf4635526363b6cd495bcd7d65ba102605826df"
+      }
+    }
+  }
+}

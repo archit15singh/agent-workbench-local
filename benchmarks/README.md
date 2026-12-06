@@ -24,6 +24,8 @@ The 4B median was 44% lower. Its slowest job spent 39.3 seconds in the reviewer 
 
 [Aggregate results and per-task scores](results/mac-mini-m6-2026-12-06.json)
 
+The [standalone llama.cpp trial](llama-cpp.md) repeats this workload across two serving configurations and tests local GGUF quantization.
+
 ## Run on macOS
 
 Install Python 3.11+ and Ollama. Run from the checkout and provide an existing disk-backed directory with at least 6 GiB free for the one model stored at a time. The benchmark was run with Ollama 0.40.6 on a 16 GB Apple M6 Mac mini running macOS 27.0.1. The runner uses a local Ollama server on port 11438 and removes the temporary model weights after each run.
