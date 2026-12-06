@@ -1,0 +1,695 @@
+{
+  "date": "2026-12-06",
+  "host": {
+    "machine": "Apple M6 Mac mini",
+    "unified_memory_gib": 16,
+    "architecture": "arm64",
+    "os": "Darwin",
+    "macos": "27.0.1",
+    "python": "3.13.18"
+  },
+  "scope": {
+    "catalog_entries": 114,
+    "fresh_probe_count": 55,
+    "passed": 55,
+    "note": "Catalog rows can repeat a tool for a different capability. Earlier trials are linked separately."
+  },
+  "native_archive_sha256": {
+    "llama.cpp b13024": "275b536fe986487c7f69520e4f1e7296069da98a462576ff74ea340c4ab42ad1",
+    "mistral.rs v0.9.5": "dcfb2e6c43692e391e3bfa8a0f1e3140447a492d5af0ae00731476eb67641815",
+    "Jaeger v2.23.0": "ed4f00636e5a909cf8ce3fcdaf26a1ea7977163fe29da8fb5031b37a6a9682c4"
+  },
+  "inference_gguf_sha256": "eaa5b47909e6f943efed6583baf4635526363b6cd495bcd7d65ba102605826df",
+  "trials": [
+    {
+      "tool": "huggingface-hub",
+      "version": "2.6.0",
+      "status": "pass",
+      "seconds": 0.52,
+      "detail": {
+        "repository": "Qwen/Qwen3-0.6B",
+        "revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "safetensors",
+      "version": "0.8.0",
+      "status": "pass",
+      "seconds": 0.144,
+      "detail": {
+        "shape": [
+          3,
+          4
+        ],
+        "bytes": 120
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "gguf",
+      "version": "0.19.0",
+      "status": "pass",
+      "seconds": 4.936,
+      "detail": {
+        "architecture": "qwen3",
+        "tensor_count": 311,
+        "tensor_types": [
+          "F32",
+          "Q4_K",
+          "Q6_K"
+        ]
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "llama-bench",
+      "version": null,
+      "status": "pass",
+      "seconds": 0.656,
+      "detail": {
+        "measurements": [
+          {
+            "prefill_tokens": 128,
+            "generated_tokens": 0,
+            "mean_tokens_per_second": 7903.62
+          },
+          {
+            "prefill_tokens": 0,
+            "generated_tokens": 32,
+            "mean_tokens_per_second": 247.56
+          }
+        ]
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "sqlite-queue",
+      "version": null,
+      "status": "pass",
+      "seconds": 0.112,
+      "detail": {
+        "claims_after_reopen": [
+          "priority 5",
+          "priority 1"
+        ]
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "aiosqlite",
+      "version": "0.22.1",
+      "status": "pass",
+      "seconds": 0.109,
+      "detail": {
+        "committed_value_after_reopen": 4
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "diskcache",
+      "version": "5.6.3",
+      "status": "pass",
+      "seconds": 0.114,
+      "detail": {
+        "first_write_wins": true,
+        "reopened": {
+          "ticket": "ACK-204",
+          "severity": 2
+        }
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "tenacity",
+      "version": "9.2.1",
+      "status": "pass",
+      "seconds": 0.105,
+      "detail": {
+        "attempts": 3
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "transitions",
+      "version": "0.9.3",
+      "status": "pass",
+      "seconds": 0.106,
+      "detail": {
+        "final_state": "verified"
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "llama-index-workflows",
+      "version": "2.26.1",
+      "status": "pass",
+      "seconds": 0.255,
+      "detail": {
+        "steps": [
+          "draft",
+          "verify"
+        ]
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "fastmcp",
+      "version": "4.2.7",
+      "status": "pass",
+      "seconds": 0.893,
+      "detail": {
+        "transport": "in-process MCP",
+        "available": 4
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "rank-bm25",
+      "version": "0.2.2",
+      "status": "pass",
+      "seconds": 0.144,
+      "detail": {
+        "first": "restore backup archive"
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "rapidfuzz",
+      "version": "3.14.7",
+      "status": "pass",
+      "seconds": 0.117,
+      "detail": {
+        "first": "backup",
+        "score": 83.33
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "tantivy",
+      "version": "0.27.0",
+      "status": "pass",
+      "seconds": 0.256,
+      "detail": {
+        "first": "restore backup"
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "duckdb",
+      "version": "2.0.1",
+      "status": "pass",
+      "seconds": 0.237,
+      "detail": {
+        "groups": [
+          [
+            "local",
+            2,
+            1
+          ],
+          [
+            "replay",
+            1,
+            1
+          ]
+        ]
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "chromadb",
+      "version": "1.5.9",
+      "status": "pass",
+      "seconds": 0.912,
+      "detail": {
+        "first": "backup",
+        "vectors": 3
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "lancedb",
+      "version": "0.42.1",
+      "status": "pass",
+      "seconds": 1.03,
+      "detail": {
+        "first_after_reopen": "backup"
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "qdrant-client",
+      "version": "1.20.0",
+      "status": "pass",
+      "seconds": 0.591,
+      "detail": {
+        "first_after_reopen": "backup"
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "jsonschema",
+      "version": "4.26.0",
+      "status": "pass",
+      "seconds": 0.139,
+      "detail": {
+        "valid": 1,
+        "invalid_rejected": 3
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "hypothesis",
+      "version": "6.170.29",
+      "status": "pass",
+      "seconds": 0.232,
+      "detail": {
+        "property": "JSON field order and indentation preserve grading, incorrect routes fail",
+        "example_budget": 30
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "pytest",
+      "version": "9.2.0",
+      "status": "pass",
+      "seconds": 0.461,
+      "detail": {
+        "grades_matched": 24
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "otlp-http",
+      "version": "1.46.1",
+      "status": "pass",
+      "seconds": 0.694,
+      "detail": {
+        "transport": "OTLP HTTP protobuf",
+        "spans_received": 2,
+        "parent_link": true
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "duckdb-vss",
+      "version": "2.0.1",
+      "status": "pass",
+      "seconds": 1.406,
+      "detail": {
+        "index": "HNSW",
+        "first": "backup"
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "mistralrs",
+      "version": "mistralrs 0.9.5",
+      "status": "pass",
+      "seconds": 1.528,
+      "detail": {
+        "version": "mistralrs 0.9.5",
+        "mode": "one-shot GGUF",
+        "answer": "HELLO"
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "jaeger",
+      "version": "jaeger version v2.23.0",
+      "status": "pass",
+      "seconds": 5.854,
+      "detail": {
+        "version": "jaeger version v2.23.0",
+        "transport": "OTLP HTTP",
+        "readback": [
+          "job",
+          "developer"
+        ],
+        "parent_link": true
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "llama-imatrix",
+      "version": null,
+      "status": "pass",
+      "seconds": 0.983,
+      "detail": {
+        "chunks": 1,
+        "tensor_count": 784,
+        "bytes": 2360064,
+        "input": "synthetic calibration text"
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "llama-perplexity",
+      "version": null,
+      "status": "pass",
+      "seconds": 0.565,
+      "detail": {
+        "chunks": 1,
+        "perplexity": 1.0366,
+        "input": "synthetic smoke text"
+      },
+      "suite": "core"
+    },
+    {
+      "tool": "sqlite-wal",
+      "version": null,
+      "status": "pass",
+      "seconds": 0.111,
+      "detail": {
+        "journal_mode": "wal",
+        "reader_snapshot_while_writer_committed": true
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "httpx",
+      "version": "0.29.0",
+      "status": "pass",
+      "seconds": 0.163,
+      "detail": {
+        "transport": "mock",
+        "routes": [
+          "/api/generate"
+        ]
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "ollama",
+      "version": "0.6.5",
+      "status": "pass",
+      "seconds": 0.354,
+      "detail": {
+        "transport": "mock",
+        "typed_output_tokens": 2
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "pydantic",
+      "version": "2.14.4",
+      "status": "pass",
+      "seconds": 0.173,
+      "detail": {
+        "coercion_rejected": true
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "fastapi",
+      "version": "0.165.2",
+      "status": "pass",
+      "seconds": 0.32,
+      "detail": {
+        "available": 4,
+        "invalid_status": 422
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "huey",
+      "version": "3.5.4",
+      "status": "pass",
+      "seconds": 0.282,
+      "detail": {
+        "instances": 2,
+        "available": 4
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "rq",
+      "version": "3.0.1",
+      "status": "pass",
+      "seconds": 0.281,
+      "detail": {
+        "broker": "fakeredis",
+        "worker": "SimpleWorker",
+        "available": 4
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "celery",
+      "version": "5.7.0",
+      "status": "pass",
+      "seconds": 0.213,
+      "detail": {
+        "mode": "eager with memory result backend",
+        "available": 4
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "taskiq",
+      "version": "0.13.0",
+      "status": "pass",
+      "seconds": 0.569,
+      "detail": {
+        "broker": "in-memory",
+        "available": 4
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "haystack-ai",
+      "version": "3.5.0",
+      "status": "pass",
+      "seconds": 1.154,
+      "detail": {
+        "components": [
+          "draft",
+          "verify"
+        ],
+        "wrong_ticket_rejected": true
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "dspy",
+      "version": "3.5.0",
+      "status": "pass",
+      "seconds": 0.511,
+      "detail": {
+        "model": "DummyLM",
+        "ticket": "ACK-204"
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "outlines-core",
+      "version": "0.2.14",
+      "status": "pass",
+      "seconds": 0.115,
+      "detail": {
+        "compiled": "JSON schema to regex",
+        "wrong_type_rejected": true
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "dbos",
+      "version": "3.7.0",
+      "status": "pass",
+      "seconds": 1.487,
+      "detail": {
+        "backend": "SQLite",
+        "workflows_requested": 2,
+        "step_calls": 1
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "prefect",
+      "version": "3.9.6",
+      "status": "pass",
+      "seconds": 8.874,
+      "detail": {
+        "backend": "ephemeral test API",
+        "task_attempts": 2,
+        "available": 4
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "temporalio",
+      "version": "1.37.0",
+      "status": "pass",
+      "seconds": 1.543,
+      "detail": {
+        "backend": "time-skipping test server",
+        "scheduled_timer_seconds": 60,
+        "available": 4
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "tokenizers",
+      "version": "0.23.3",
+      "status": "pass",
+      "seconds": 0.196,
+      "detail": {
+        "token_count": 2,
+        "decoded_after_reload": "restore backup"
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "sentencepiece",
+      "version": "0.2.3",
+      "status": "pass",
+      "seconds": 0.126,
+      "detail": {
+        "token_count": 17,
+        "decoded_after_reload": "restore the backup"
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "uv",
+      "version": "uv 0.13.13 (f213d1e48 2026-12-04 aarch64-apple-darwin)",
+      "status": "pass",
+      "seconds": 1.306,
+      "detail": {
+        "version": "uv 0.13.13 (f213d1e48 2026-12-04 aarch64-apple-darwin)",
+        "online_and_offline_version": "0.2.2",
+        "lock_sha256": "21d730f57b529be13d778e2182a42365506fcdf683be70cecf6bc65b46787393"
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "pip-tools",
+      "version": "7.7.0",
+      "status": "pass",
+      "seconds": 0.886,
+      "detail": {
+        "version": "7.7.0",
+        "hashed_wheels_verified": 1
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "build",
+      "version": "1.6.1",
+      "status": "pass",
+      "seconds": 3.141,
+      "detail": {
+        "artifacts": [
+          "agent_workbench_local-0.1.0-py3-none-any.whl",
+          "agent_workbench_local-0.1.0.tar.gz"
+        ],
+        "verified_by": "twine check",
+        "installed_entry_point": "python -m workbench --help",
+        "twine_version": "7.0.0"
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "psutil",
+      "version": "7.2.2",
+      "status": "pass",
+      "seconds": 0.27,
+      "detail": {
+        "child_buffer_mib": 8,
+        "child_rss_mib": 20.58
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "langchain-text-splitters",
+      "version": "1.2.0",
+      "status": "pass",
+      "seconds": 0.371,
+      "detail": {
+        "chunks": 2,
+        "metadata_preserved": true,
+        "identifiers_preserved": true
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "ragas",
+      "version": "0.4.4",
+      "status": "pass",
+      "seconds": 1.828,
+      "detail": {
+        "metric": "IDBasedContextPrecision",
+        "scores": [
+          1.0,
+          0.5,
+          0.0
+        ],
+        "model_calls": 0
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "deepeval",
+      "version": "4.3.7",
+      "status": "pass",
+      "seconds": 1.108,
+      "detail": {
+        "metric": "ExactMatchMetric",
+        "scores": [
+          1.0,
+          0.0
+        ],
+        "model_calls": 0
+      },
+      "suite": "workflow"
+    },
+    {
+      "tool": "openai",
+      "version": "3.65.0",
+      "status": "pass",
+      "seconds": 0.899,
+      "detail": {
+        "route": "local chat completions",
+        "answer": "HELLO"
+      },
+      "suite": "http"
+    },
+    {
+      "tool": "instructor",
+      "version": "1.18.0",
+      "status": "pass",
+      "seconds": 1.181,
+      "detail": {
+        "route": "local JSON schema",
+        "receipt": {
+          "ticket": "ACK-204",
+          "severity": 2
+        }
+      },
+      "suite": "http"
+    },
+    {
+      "tool": "openai-agents",
+      "version": "0.26.2",
+      "status": "pass",
+      "seconds": 0.825,
+      "detail": {
+        "route": "local chat completions",
+        "answer": "HELLO",
+        "turns": 1
+      },
+      "suite": "http"
+    },
+    {
+      "tool": "smolagents",
+      "version": "1.26.0",
+      "status": "pass",
+      "seconds": 0.834,
+      "detail": {
+        "route": "local chat completions",
+        "answer": "HELLO"
+      },
+      "suite": "http"
+    }
+  ]
+}

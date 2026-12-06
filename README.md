@@ -72,3 +72,5 @@ In one cold-model smoke test on a 16 GB Apple Silicon Mac mini, the backup-check
 The [paired 4B versus 8B benchmark](benchmarks/README.md) includes the task suite, run instructions, and Mac mini measurements.
 
 The [open-source tool trials](benchmarks/open-source-tool-trials.md) cover alternative runtimes, orchestration, retrieval, evaluation, and native Unsloth quantization on the same Mac.
+
+The [recursive tool taxonomy](benchmarks/taxonomy/README.md) maps the stack from model artifacts and inference through workflow, retrieval, evaluation, tracing, and packaging. It links runnable probes and researched alternatives.
