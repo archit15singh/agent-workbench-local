@@ -1,0 +1,284 @@
+{
+  "date": "2026-12-06",
+  "machine": {
+    "cpu": "Apple M6",
+    "unified_memory_gib": 16
+  },
+  "runtimes": {
+    "ollama": {
+      "before": {
+        "pressure_level": 1,
+        "swap_usage": "total = 10496.00M  used = 9285.94M  free = 1210.06M  (encrypted)"
+      },
+      "jobs": [
+        {
+          "case": "routing",
+          "answer": "ROUTE-204",
+          "passed": true,
+          "seconds": 0.182,
+          "tokens": 6,
+          "decode_tps": 57.76,
+          "runtime_peak_memory_gb": null,
+          "host_after_case": {
+            "pressure_level": 1,
+            "swap_usage": "total = 10496.00M  used = 9285.94M  free = 1210.06M  (encrypted)"
+          }
+        },
+        {
+          "case": "json",
+          "answer": "{\"ticket\": \"ACK-204\", \"severity\": 2}",
+          "passed": true,
+          "seconds": 0.402,
+          "tokens": 17,
+          "decode_tps": 51.81,
+          "runtime_peak_memory_gb": null,
+          "host_after_case": {
+            "pressure_level": 1,
+            "swap_usage": "total = 10496.00M  used = 9285.94M  free = 1210.06M  (encrypted)"
+          }
+        },
+        {
+          "case": "prose",
+          "answer": "A sample restore is useful after backing up files because it allows users to verify the integrity and accessibility of the backup before full restore. It ensures that the backup process works correctly and that data can be successfully restored. This test helps identify issues early, reducing the risk of data loss during a real restore. It provides confidence that the backup is reliable and ready for actual restore operations.",
+          "passed": true,
+          "seconds": 1.636,
+          "tokens": 76,
+          "decode_tps": 49.0,
+          "runtime_peak_memory_gb": null,
+          "host_after_case": {
+            "pressure_level": 1,
+            "swap_usage": "total = 10496.00M  used = 9285.94M  free = 1210.06M  (encrypted)"
+          }
+        }
+      ]
+    },
+    "llama-cpp": {
+      "before": {
+        "pressure_level": 1,
+        "swap_usage": "total = 10496.00M  used = 9253.94M  free = 1242.06M  (encrypted)"
+      },
+      "jobs": [
+        {
+          "case": "routing",
+          "answer": "ROUTE-204",
+          "passed": true,
+          "seconds": 0.178,
+          "tokens": 6,
+          "decode_tps": 47.74,
+          "runtime_peak_memory_gb": null,
+          "host_after_case": {
+            "pressure_level": 1,
+            "swap_usage": "total = 10496.00M  used = 9253.94M  free = 1242.06M  (encrypted)"
+          }
+        },
+        {
+          "case": "json",
+          "answer": "{\"ticket\": \"ACK-204\", \"severity\": 2}",
+          "passed": true,
+          "seconds": 0.427,
+          "tokens": 17,
+          "decode_tps": 45.39,
+          "runtime_peak_memory_gb": null,
+          "host_after_case": {
+            "pressure_level": 1,
+            "swap_usage": "total = 10496.00M  used = 9253.94M  free = 1242.06M  (encrypted)"
+          }
+        },
+        {
+          "case": "prose",
+          "answer": "A sample restore is useful after backing up files because it allows users to verify the integrity and accessibility of the backup before full restore. It ensures that the backup process works correctly and that data can be successfully restored. This test helps identify issues early, reducing the risk of data loss during a real restore. It provides confidence that the backup is reliable and ready for actual restore operations.",
+          "passed": true,
+          "seconds": 1.626,
+          "tokens": 76,
+          "decode_tps": 48.29,
+          "runtime_peak_memory_gb": null,
+          "host_after_case": {
+            "pressure_level": 1,
+            "swap_usage": "total = 10496.00M  used = 9253.94M  free = 1242.06M  (encrypted)"
+          }
+        }
+      ]
+    },
+    "mlx-lm": {
+      "before": {
+        "pressure_level": 1,
+        "swap_usage": "total = 10496.00M  used = 9253.94M  free = 1242.06M  (encrypted)"
+      },
+      "jobs": [
+        {
+          "case": "routing",
+          "answer": "ROUTE-204",
+          "passed": true,
+          "seconds": 0.361,
+          "tokens": 6,
+          "decode_tps": 67.17,
+          "runtime_peak_memory_gb": 2.376,
+          "host_after_case": {
+            "pressure_level": 1,
+            "swap_usage": "total = 10496.00M  used = 9253.94M  free = 1242.06M  (encrypted)"
+          }
+        },
+        {
+          "case": "json",
+          "answer": "{\n  \"ticket\": \"ACK-204\",\n  \"severity\": 2\n}",
+          "passed": true,
+          "seconds": 0.666,
+          "tokens": 21,
+          "decode_tps": 35.99,
+          "runtime_peak_memory_gb": 2.408,
+          "host_after_case": {
+            "pressure_level": 1,
+            "swap_usage": "total = 10496.00M  used = 9253.94M  free = 1242.06M  (encrypted)"
+          }
+        },
+        {
+          "case": "prose",
+          "answer": "A sample restore is useful after backing up files because it allows users to test the backup process without risking data loss. By performing a restore on a small, non-critical dataset, individuals can verify that the backup is intact and the restore procedure works correctly. This ensures reliability and confidence before relying on the backup for critical data, minimizing downtime and potential errors during an actual restore.",
+          "passed": true,
+          "seconds": 1.613,
+          "tokens": 76,
+          "decode_tps": 49.28,
+          "runtime_peak_memory_gb": 2.408,
+          "host_after_case": {
+            "pressure_level": 1,
+            "swap_usage": "total = 10496.00M  used = 9253.94M  free = 1242.06M  (encrypted)"
+          }
+        }
+      ]
+    },
+    "omlx": {
+      "before": {
+        "pressure_level": 1,
+        "swap_usage": "total = 10496.00M  used = 9253.94M  free = 1242.06M  (encrypted)"
+      },
+      "jobs": [
+        {
+          "case": "routing",
+          "answer": "ROUTE-204",
+          "passed": true,
+          "seconds": 0.363,
+          "tokens": 5,
+          "decode_tps": null,
+          "runtime_peak_memory_gb": null,
+          "host_after_case": {
+            "pressure_level": 1,
+            "swap_usage": "total = 10496.00M  used = 9253.94M  free = 1242.06M  (encrypted)"
+          }
+        },
+        {
+          "case": "json",
+          "answer": "{\n  \"ticket\": \"ACK-204\",\n  \"severity\": 2\n}",
+          "passed": true,
+          "seconds": 0.452,
+          "tokens": 20,
+          "decode_tps": null,
+          "runtime_peak_memory_gb": null,
+          "host_after_case": {
+            "pressure_level": 1,
+            "swap_usage": "total = 10496.00M  used = 9253.94M  free = 1242.06M  (encrypted)"
+          }
+        },
+        {
+          "case": "prose",
+          "answer": "A sample restore is useful after backing up files because it allows users to test the backup process without risking data loss. By performing a restore on a small, non-critical dataset, individuals can verify that the backup is intact and the restore procedure works correctly. This ensures reliability and confidence before relying on the backup for critical data, minimizing downtime and potential errors during an actual restore.",
+          "passed": true,
+          "seconds": 1.407,
+          "tokens": 75,
+          "decode_tps": null,
+          "runtime_peak_memory_gb": null,
+          "host_after_case": {
+            "pressure_level": 1,
+            "swap_usage": "total = 10496.00M  used = 9253.94M  free = 1242.06M  (encrypted)"
+          }
+        }
+      ]
+    }
+  },
+  "omlx_shared_prefix": {
+    "same_server": [
+      {
+        "seconds": 1.588,
+        "usage": {
+          "prompt_tokens": 1451,
+          "completion_tokens": 5,
+          "total_tokens": 1456,
+          "input_tokens": 1451,
+          "output_tokens": 5,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "time_to_first_token": 1.47,
+          "total_time": 1.58,
+          "prompt_eval_duration": 1.47,
+          "generation_duration": 0.11,
+          "prompt_tokens_per_second": 987.26,
+          "generation_tokens_per_second": 44.04
+        },
+        "pass": true
+      },
+      {
+        "seconds": 0.407,
+        "usage": {
+          "prompt_tokens": 1451,
+          "completion_tokens": 5,
+          "total_tokens": 1456,
+          "input_tokens": 1451,
+          "output_tokens": 5,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "time_to_first_token": 0.29,
+          "total_time": 0.4,
+          "prompt_eval_duration": 0.29,
+          "generation_duration": 0.11,
+          "prompt_tokens_per_second": 586.32,
+          "generation_tokens_per_second": 45.08
+        },
+        "pass": true
+      }
+    ],
+    "after_restart": {
+      "seconds": 1.716,
+      "usage": {
+        "prompt_tokens": 1451,
+        "completion_tokens": 5,
+        "total_tokens": 1456,
+        "input_tokens": 1451,
+        "output_tokens": 5,
+        "prompt_tokens_details": {
+          "cached_tokens": 1280
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "model_load_duration": 1.28,
+        "time_to_first_token": 0.21,
+        "total_time": 0.42,
+        "prompt_eval_duration": 0.21,
+        "generation_duration": 0.21,
+        "prompt_tokens_per_second": 818.79,
+        "generation_tokens_per_second": 23.71
+      },
+      "pass": true
+    }
+  },
+  "replay": {
+    "inspect_ai": {
+      "passes": 13,
+      "cases": 24,
+      "matched_original": 24
+    },
+    "promptfoo": {
+      "successes": 13,
+      "failures": 11,
+      "errors": 0,
+      "matched_original": 24
+    }
+  }
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "4b-backup-42",
+    "model": "4b",
+    "case": "backup",
+    "artifact": "1. Check if backup file exists with `ls /backup`\n2. Restore the file using `restore /backup/file.tar.gz`\n3. Verify the restored file with `ls -l /restored`\n\nResult: PASS",
+    "expected_pass": true
+  },
+  {
+    "id": "4b-invoice-42",
+    "model": "4b",
+    "case": "invoice",
+    "artifact": "{'subtotal_cents': 623, 'total_cents': 573}",
+    "expected_pass": false
+  },
+  {
+    "id": "4b-csv-stock-42",
+    "model": "4b",
+    "case": "csv-stock",
+    "artifact": "sku,available\namber,4\nbirch,0\ncedar,7",
+    "expected_pass": true
+  },
+  {
+    "id": "4b-routing-42",
+    "model": "4b",
+    "case": "routing",
+    "artifact": "{'B17': 'IT', 'A04': 'Finance', 'K12': 'Facilities'}",
+    "expected_pass": false
+  },
+  {
+    "id": "4b-order-42",
+    "model": "4b",
+    "case": "order",
+    "artifact": "[\"receive\", \"pick\", \"pack\", \"dispatch\", \"archive\"]",
+    "expected_pass": true
+  },
+  {
+    "id": "4b-time-slots-42",
+    "model": "4b",
+    "case": "time-slots",
+    "artifact": "{'start': '09:20', 'end': '10:20'}",
+    "expected_pass": false
+  },
+  {
+    "id": "4b-backup-314",
+    "model": "4b",
+    "case": "backup",
+    "artifact": "1. Verify backup integrity using `ls -l /backup`\n2. Restore the latest backup with `restore -t /backup/latest`\n3. Validate restored files with `ls -l /restored`\nrestore\nResult: PASS",
+    "expected_pass": true
+  },
+  {
+    "id": "4b-invoice-314",
+    "model": "4b",
+    "case": "invoice",
+    "artifact": "{'subtotal_cents': 700, 'total_cents': 650}",
+    "expected_pass": false
+  },
+  {
+    "id": "4b-csv-stock-314",
+    "model": "4b",
+    "case": "csv-stock",
+    "artifact": "sku,available\namber,4\nbirch,0\ncedar,7",
+    "expected_pass": true
+  },
+  {
+    "id": "4b-routing-314",
+    "model": "4b",
+    "case": "routing",
+    "artifact": "{\"B17\": \"IT\", \"A04\": \"Finance\", \"K1\" : \"Facilities\"}",
+    "expected_pass": false
+  },
+  {
+    "id": "4b-order-314",
+    "model": "4b",
+    "case": "order",
+    "artifact": "[\"receive\", \"pick\", \"pack\", \"dispatch\", \"archive\"]",
+    "expected_pass": true
+  },
+  {
+    "id": "4b-time-slots-314",
+    "model": "4b",
+    "case": "time-slots",
+    "artifact": "{'start': '09:20', 'end': '10:20'}",
+    "expected_pass": false
+  },
+  {
+    "id": "8b-backup-42",
+    "model": "8b",
+    "case": "backup",
+    "artifact": "1. Verify backup integrity using `md5sum` or `sha256sum` to ensure compatibility and reliability.\\n2. Schedule restore during maintenance window using `cron` or `at` to avoid interference with active operations.\\n3. Test restore process on non-production environment with `rsync -av` to confirm accessibility and system stability.\\n\\nrestore: rsync -av /path/to/backup/ /path/to/restore/\\nResult: PASS",
+    "expected_pass": false
+  },
+  {
+    "id": "8b-invoice-42",
+    "model": "8b",
+    "case": "invoice",
+    "artifact": "{\"subtotal_cents\": 729, \"total_cents\": 779}",
+    "expected_pass": false
+  },
+  {
+    "id": "8b-csv-stock-42",
+    "model": "8b",
+    "case": "csv-stock",
+    "artifact": "sku,available\namber,4\nbirch,0\ncedar,7",
+    "expected_pass": true
+  },
+  {
+    "id": "8b-routing-42",
+    "model": "8b",
+    "case": "routing",
+    "artifact": "{\"B17\": \"IT\", \"A04\": \"Finance\", \"K12\": \"Facilities\"}",
+    "expected_pass": true
+  },
+  {
+    "id": "8b-order-42",
+    "model": "8b",
+    "case": "order",
+    "artifact": "[\"receive\",\"pick\",\"pack\",\"dispatch\",\"archive\"]",
+    "expected_pass": true
+  },
+  {
+    "id": "8b-time-slots-42",
+    "model": "8b",
+    "case": "time-slots",
+    "artifact": "{\"start\": \"09:40\", \"end\": \"10:10\"}",
+    "expected_pass": false
+  },
+  {
+    "id": "8b-backup-314",
+    "model": "8b",
+    "case": "backup",
+    "artifact": "1. Verify system compatibility with backup software and ensure all critical data is included in the backup plan.\n2. Test the backup process by restoring a small subset of data to a non-production environment.\n3. Validate the integrity of the backup files using checksums or hash verification tools.\n\nrestore\nResult: PASS",
+    "expected_pass": true
+  },
+  {
+    "id": "8b-invoice-314",
+    "model": "8b",
+    "case": "invoice",
+    "artifact": "{\"subtotal_cents\": 797, \"total_cents\": 847}",
+    "expected_pass": false
+  },
+  {
+    "id": "8b-csv-stock-314",
+    "model": "8b",
+    "case": "csv-stock",
+    "artifact": "sku,available\namber,4\nbirch,0\ncedar,7",
+    "expected_pass": true
+  },
+  {
+    "id": "8b-routing-314",
+    "model": "8b",
+    "case": "routing",
+    "artifact": "{\"B17\": \"IT\", \"A04\": \"Finance\", \"K12\": \"Facilities\"}",
+    "expected_pass": true
+  },
+  {
+    "id": "8b-order-314",
+    "model": "8b",
+    "case": "order",
+    "artifact": "[\"receive\", \"pick\", \"pack\", \"dispatch\", \"archive\"]",
+    "expected_pass": true
+  },
+  {
+    "id": "8b-time-slots-314",
+    "model": "8b",
+    "case": "time-slots",
+    "artifact": "{\"start\": \"09:40\", \"end\": \"10:10\"}",
+    "expected_pass": false
+  }
+]

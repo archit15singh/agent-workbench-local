@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-06",
+  "host": {
+    "cpu": "Apple M6",
+    "unified_memory_gib": 16,
+    "os": "macOS 27.0.1"
+  },
+  "source": {
+    "id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "tensor_bytes_by_dtype": {
+      "BF16": 1503264768
+    }
+  },
+  "local_export": {
+    "versions": {
+      "unsloth": "2026.12.3",
+      "unsloth-zoo": "2026.12.2",
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2"
+    },
+    "backend": "MLX",
+    "source_weight_bytes": 1503300328,
+    "output_weight_bytes": 559100716,
+    "quantization": {
+      "group_size": 64,
+      "bits": 4,
+      "mode": "affine"
+    },
+    "load_seconds": 4.297,
+    "save_seconds": 0.659,
+    "mlx_peak_bytes": 1439826960,
+    "process_peak_rss_bytes": 1895645184,
+    "macos_pressure_level_before": 1,
+    "macos_pressure_level_after": 1,
+    "tensor_bytes_by_dtype": {
+      "BF16": 338821120,
+      "U32": 220200960
+    }
+  },
+  "published_dynamic": {
+    "id": "unsloth/Qwen3-0.6B-GGUF",
+    "revision": "50968a4468ef4233ed78cd7c3de230dd1d61a56b",
+    "filename": "Qwen3-0.6B-UD-Q4_K_XL.gguf",
+    "bytes": 405372608,
+    "sha256": "ed2dd561f8aa5651cfb198be583269779e26ca6e28c40dba94fc2da4432bde2a",
+    "runtime": "llama.cpp build 11669"
+  },
+  "direct_prompt_smokes": {
+    "bf16": {
+      "format": "mlx",
+      "sanity": {
+        "case": "sanity",
+        "strict_pass": true,
+        "seconds": 0.736,
+        "tokens": 3,
+        "answer": "HELLO"
+      },
+      "strict_pass": 0,
+      "cases": [
+        {
+          "case": "backup",
+          "strict_pass": false,
+          "seconds": 5.689,
+          "tokens": 233,
+          "answer": "1. **1. Backup the data to a secure location**  \n   - Use a reliable backup solution (e.g., cloud storage, external drives, or a server).  \n   - Ensure the backup is stored in a location that is not accessible to unauthorized users.  \n   - Verify the backup is complete and functional.\n\n2. **2. Restore the data from the backup**  \n   - Access the backup file and use a restore tool (e.g., Windows File History, macOS Time Machine, or third-party software).  \n   - Follow the restore instructions carefully to ensure the data is restored correctly.  \n   - Confirm the restore was successful.\n\n3. **3. Verify the restored data**  \n   - Reboot the system and check if the data has been successfully restored.  \n   - Test the system to ensure all components are working as expected.  \n   - If the restore was successful, the result is:  \n     **Result: PASS**  \n     - The data has been restored successfully.  \n   - If the restore failed, the result is:  \n     **Result: FAIL**  \n     - The data was not restored successfully."
+        },
+        {
+          "case": "invoice",
+          "strict_pass": false,
+          "seconds": 4.87,
+          "tokens": 176,
+          "answer": "Here's the calculation:\n\n- **Subtotal**:  \n  $ 3 \\text{ notebooks} \\times 175 \\text{ cents} + 2 \\text{ pens} \\times 249 \\text{ cents} = 525 + 498 = 1023 \\text{ cents} $\n\n- **Apply 100-cent discount**:  \n  $ 1023 - 100 = 923 \\text{ cents} $\n\n- **Delivery fee**: 50 cents\n\n- **Total**:  \n  $ 923 + 50 = 973 \\text{ cents} $\n\n### Final Answer:\n```json\n{\n  \"subtotal_cents\": 1023,\n  \"total_cents\": 973\n}\n```"
+        },
+        {
+          "case": "csv-stock",
+          "strict_pass": false,
+          "seconds": 0.663,
+          "tokens": 18,
+          "answer": "sku,available  \namber,4  \nbirch,0  \ncedar,7"
+        },
+        {
+          "case": "routing",
+          "strict_pass": false,
+          "seconds": 0.62,
+          "tokens": 34,
+          "answer": "```json\n{\n  \"B17\": \"IT\",\n  \"A04\": \"Finance\",\n  \"K12\": \"IT\"\n}\n```"
+        },
+        {
+          "case": "order",
+          "strict_pass": false,
+          "seconds": 0.604,
+          "tokens": 23,
+          "answer": "```json\n[\n  \"dispatch\",\n  \"pack\",\n  \"receive\",\n  \"pick\"\n]\n```"
+        },
+        {
+          "case": "time-slots",
+          "strict_pass": false,
+          "seconds": 1.428,
+          "tokens": 85,
+          "answer": "```json\n[\n  {\n    \"start\": \"09:00\",\n    \"end\": \"09:40\"\n  },\n  {\n    \"start\": \"10:00\",\n    \"end\": \"10:20\"\n  },\n  {\n    \"start\": \"11:25\",\n    \"end\": \"12:00\"\n  }\n]\n```"
+        }
+      ]
+    },
+    "mlx-q4": {
+      "format": "mlx",
+      "sanity": {
+        "case": "sanity",
+        "strict_pass": true,
+        "seconds": 0.139,
+        "tokens": 3,
+        "answer": "HELLO"
+      },
+      "strict_pass": 1,
+      "cases": [
+        {
+          "case": "backup",
+          "strict_pass": true,
+          "seconds": 1.89,
+          "tokens": 87,
+          "answer": "1. **1.** Start with a basic system check to ensure all hardware and software components are working properly.  \n2. **2.** Use a reliable backup tool to create a full system backup.  \n3. **3.** Test the backup to ensure all data and system components are restored successfully.  \n\n**Result:**  \nResult: PASS  \nReason: The backup was successfully restored and all components were fully operational."
+        },
+        {
+          "case": "invoice",
+          "strict_pass": false,
+          "seconds": 4.713,
+          "tokens": 256,
+          "answer": "To solve this problem, let's break it down step by step:\n\n### 1. **Calculate the subtotal:**\n- **Number of notebooks:** 3  \n- **Each notebook cost:** 175 cents  \n- **Subtotal (subtotal_cents):**  \n  $ 3 \\times 175 = 525 $ cents\n\n### 2. **Calculate the total cost:**\n- **Number of pens:** 2  \n- **Each pen cost:** 249 cents  \n- **Total cost (including delivery fee):**  \n  $ 2 \\times 249 = 498 $ cents\n\n### 3. **Apply the flat 100-cent discount:**\n- **Subtotal after discount:** $ 525 - 100 = 425 $ cents  \n- **Total after discount:** $ 425 + 50 = 475 $ cents\n\n### 4. **Create the JSON object:**\n```json\n{\n  \"subtotal_cents\": 425,\n  \"total_cents\": 475\n}\n```\n\n### ✅ Final Answer:\n- **Subtotal:** 425 cents"
+        },
+        {
+          "case": "csv-stock",
+          "strict_pass": false,
+          "seconds": 0.953,
+          "tokens": 18,
+          "answer": "sku,available  \namber,4  \nbirch,4  \ncedar,9"
+        },
+        {
+          "case": "routing",
+          "strict_pass": false,
+          "seconds": 1.067,
+          "tokens": 34,
+          "answer": "```json\n{\n  \"B17\": \"IT\",\n  \"A04\": \"IT\",\n  \"K12\": \"IT\"\n}\n```"
+        },
+        {
+          "case": "order",
+          "strict_pass": false,
+          "seconds": 0.43,
+          "tokens": 23,
+          "answer": "```json\n[\n  \"dispatch\",\n  \"pack\",\n  \"receive\",\n  \"pick\"\n]\n```"
+        },
+        {
+          "case": "time-slots",
+          "strict_pass": false,
+          "seconds": 0.462,
+          "tokens": 72,
+          "answer": "To meet the requirements:\n\n- The earliest 30-minute appointment that does **not overlap** with any other meeting is **09:00–09:30**.\n\n**JSON object:**\n\n```json\n{\n  \"start\": \"09:00\",\n  \"end\": \"09:30\"\n}\n```"
+        }
+      ]
+    },
+    "dynamic": {
+      "format": "gguf",
+      "sanity": {
+        "case": "sanity",
+        "strict_pass": true,
+        "seconds": 0.795,
+        "tokens": 3,
+        "answer": "HELLO"
+      },
+      "strict_pass": 0,
+      "cases": [
+        {
+          "case": "backup",
+          "strict_pass": false,
+          "seconds": 1.77,
+          "tokens": 158,
+          "answer": "1. **1. Backup the system files**  \n   - Use a backup tool like `rsync` or `tar` to copy files to a secure location.  \n   - Example command: `rsync -r /home/user/ /backup/`  \n   - Result: Result: PASS\n\n2. **2. Restore the backup files**  \n   - Use the same backup tool to restore files from the backup location.  \n   - Example command: `rsync /backup/ /home/user/`  \n   - Result: Result: PASS\n\n3. **3. Verify the restore process**  \n   - Confirm that all files have been successfully restored.  \n   - Example command: `ls /home/user/`  \n   - Result: Result: PASS"
+        },
+        {
+          "case": "invoice",
+          "strict_pass": false,
+          "seconds": 2.123,
+          "tokens": 211,
+          "answer": "Sure! Let's calculate the subtotal and total step by step.\n\n### Step 1: Calculate the cost of notebooks\n- 3 notebooks × 175 cents = **525 cents**\n\n### Step 2: Calculate the cost of pens\n- 2 pens × 249 cents = **498 cents**\n\n### Step 3: Add the costs together (subtotal)\n- **Subtotal = 525 + 498 = 1023 cents**\n\n### Step 4: Apply a flat 100-cent discount\n- **Subtotal - 100 = 1023 - 100 = 923 cents**\n\n### Step 5: Add the delivery fee (50 cents)\n- **Total = 923 + 50 = 973 cents**\n\n### Final Answer:\n```json\n{\n  \"subtotal_cents\": 923,\n  \"total_cents\": 973\n}\n```"
+        },
+        {
+          "case": "csv-stock",
+          "strict_pass": false,
+          "seconds": 0.119,
+          "tokens": 18,
+          "answer": "sku,available  \namber,4  \nbirch,0  \ncedar,7"
+        },
+        {
+          "case": "routing",
+          "strict_pass": false,
+          "seconds": 0.526,
+          "tokens": 34,
+          "answer": "```json\n{\n  \"A04\": \"IT\",\n  \"K12\": \"IT\",\n  \"B17\": \"IT\"\n}\n```"
+        },
+        {
+          "case": "order",
+          "strict_pass": false,
+          "seconds": 0.342,
+          "tokens": 23,
+          "answer": "```json\n[\n  \"dispatch\",\n  \"pack\",\n  \"archive\",\n  \"receive\"\n]\n```"
+        },
+        {
+          "case": "time-slots",
+          "strict_pass": false,
+          "seconds": 0.409,
+          "tokens": 29,
+          "answer": "```json\n{\n  \"start\": \"09:00\",\n  \"end\": \"09:40\"\n}\n```"
+        }
+      ]
+    }
+  }
+}

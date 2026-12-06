@@ -1,0 +1,187 @@
+{
+  "description": "Replay the 24 saved Workbench drafts offline",
+  "prompts": [
+    "{{sample_id}}"
+  ],
+  "providers": [
+    "file://provider.cjs"
+  ],
+  "defaultTest": {
+    "assert": [
+      {
+        "type": "python",
+        "value": "file://grade.py"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "description": "4b-backup-42",
+      "vars": {
+        "sample_id": "4b-backup-42",
+        "case": "backup"
+      }
+    },
+    {
+      "description": "4b-invoice-42",
+      "vars": {
+        "sample_id": "4b-invoice-42",
+        "case": "invoice"
+      }
+    },
+    {
+      "description": "4b-csv-stock-42",
+      "vars": {
+        "sample_id": "4b-csv-stock-42",
+        "case": "csv-stock"
+      }
+    },
+    {
+      "description": "4b-routing-42",
+      "vars": {
+        "sample_id": "4b-routing-42",
+        "case": "routing"
+      }
+    },
+    {
+      "description": "4b-order-42",
+      "vars": {
+        "sample_id": "4b-order-42",
+        "case": "order"
+      }
+    },
+    {
+      "description": "4b-time-slots-42",
+      "vars": {
+        "sample_id": "4b-time-slots-42",
+        "case": "time-slots"
+      }
+    },
+    {
+      "description": "4b-backup-314",
+      "vars": {
+        "sample_id": "4b-backup-314",
+        "case": "backup"
+      }
+    },
+    {
+      "description": "4b-invoice-314",
+      "vars": {
+        "sample_id": "4b-invoice-314",
+        "case": "invoice"
+      }
+    },
+    {
+      "description": "4b-csv-stock-314",
+      "vars": {
+        "sample_id": "4b-csv-stock-314",
+        "case": "csv-stock"
+      }
+    },
+    {
+      "description": "4b-routing-314",
+      "vars": {
+        "sample_id": "4b-routing-314",
+        "case": "routing"
+      }
+    },
+    {
+      "description": "4b-order-314",
+      "vars": {
+        "sample_id": "4b-order-314",
+        "case": "order"
+      }
+    },
+    {
+      "description": "4b-time-slots-314",
+      "vars": {
+        "sample_id": "4b-time-slots-314",
+        "case": "time-slots"
+      }
+    },
+    {
+      "description": "8b-backup-42",
+      "vars": {
+        "sample_id": "8b-backup-42",
+        "case": "backup"
+      }
+    },
+    {
+      "description": "8b-invoice-42",
+      "vars": {
+        "sample_id": "8b-invoice-42",
+        "case": "invoice"
+      }
+    },
+    {
+      "description": "8b-csv-stock-42",
+      "vars": {
+        "sample_id": "8b-csv-stock-42",
+        "case": "csv-stock"
+      }
+    },
+    {
+      "description": "8b-routing-42",
+      "vars": {
+        "sample_id": "8b-routing-42",
+        "case": "routing"
+      }
+    },
+    {
+      "description": "8b-order-42",
+      "vars": {
+        "sample_id": "8b-order-42",
+        "case": "order"
+      }
+    },
+    {
+      "description": "8b-time-slots-42",
+      "vars": {
+        "sample_id": "8b-time-slots-42",
+        "case": "time-slots"
+      }
+    },
+    {
+      "description": "8b-backup-314",
+      "vars": {
+        "sample_id": "8b-backup-314",
+        "case": "backup"
+      }
+    },
+    {
+      "description": "8b-invoice-314",
+      "vars": {
+        "sample_id": "8b-invoice-314",
+        "case": "invoice"
+      }
+    },
+    {
+      "description": "8b-csv-stock-314",
+      "vars": {
+        "sample_id": "8b-csv-stock-314",
+        "case": "csv-stock"
+      }
+    },
+    {
+      "description": "8b-routing-314",
+      "vars": {
+        "sample_id": "8b-routing-314",
+        "case": "routing"
+      }
+    },
+    {
+      "description": "8b-order-314",
+      "vars": {
+        "sample_id": "8b-order-314",
+        "case": "order"
+      }
+    },
+    {
+      "description": "8b-time-slots-314",
+      "vars": {
+        "sample_id": "8b-time-slots-314",
+        "case": "time-slots"
+      }
+    }
+  ]
+}

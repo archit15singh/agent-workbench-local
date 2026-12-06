@@ -70,3 +70,5 @@ For a hardware comparison, run the same brief and required literals with each mo
 In one cold-model smoke test on a 16 GB Apple Silicon Mac mini, the backup-checklist job completed all six stages in 14.9 seconds after the model download. Ollama 0.40.6 reported 3.2 GB at 100% GPU with a 4,096-token context. The five model-backed roles produced distinct outputs, and both automated text checks passed.
 
 The [paired 4B versus 8B benchmark](benchmarks/README.md) includes the task suite, run instructions, and Mac mini measurements.
+
+The [open-source tool trials](benchmarks/open-source-tool-trials.md) cover alternative runtimes, orchestration, retrieval, evaluation, and native Unsloth quantization on the same Mac.
