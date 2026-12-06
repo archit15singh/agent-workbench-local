@@ -1,0 +1,317 @@
+{
+  "date": "2026-12-06",
+  "host": {
+    "cpu": "Apple M6",
+    "unified_memory_gib": 16,
+    "os": "macOS 27.0.1"
+  },
+  "weights_storage": "startup SSD, one model at a time",
+  "settings": {
+    "context": 4096,
+    "output_cap": 1536,
+    "num_parallel": 1,
+    "temperature": 0.3,
+    "seeds": [
+      42,
+      314
+    ],
+    "prompt_mode": "qwen3-raw-structured-response"
+  },
+  "models": {
+    "4b": {
+      "model": "qwen3:4b",
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "jobs": 12,
+      "planned": 12,
+      "literal_pass": 11,
+      "strict_pass": 6,
+      "states": {
+        "succeeded": 11,
+        "rejected": 1
+      },
+      "load_seconds": 1.607,
+      "quantization": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "4.0B",
+        "quantization_level": "Q4_K_M"
+      },
+      "resident_bytes": 3181631242,
+      "gpu_bytes": 3181631242,
+      "median_job_seconds": 7.54,
+      "job_seconds_range": [
+        6.681,
+        52.906
+      ],
+      "total_job_seconds": 139.7,
+      "pooled_eval_tokens_per_second": 34.86,
+      "call_reasons": {
+        "stop": 59
+      },
+      "memory": {
+        "minimum_free_pct": 47,
+        "median_free_pct": 56.0,
+        "before_free_pct": 77,
+        "before_swap_used_mib": 9413.94,
+        "peak_swap_used_mib": 9413.94,
+        "after_swap_used_mib": 9405.94,
+        "swap_out_mib": 0.0,
+        "swap_in_mib": 3.06,
+        "pressure_samples": {
+          "1": 136
+        },
+        "minimum_startup_disk_free_mib": 42585.7
+      },
+      "by_case": {
+        "backup": [
+          {
+            "seed": 42,
+            "seconds": 10.427,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": true
+          },
+          {
+            "seed": 314,
+            "seconds": 8.486,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": true
+          }
+        ],
+        "invoice": [
+          {
+            "seed": 42,
+            "seconds": 6.992,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": false
+          },
+          {
+            "seed": 314,
+            "seconds": 7.018,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": false
+          }
+        ],
+        "csv-stock": [
+          {
+            "seed": 42,
+            "seconds": 6.681,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": true
+          },
+          {
+            "seed": 314,
+            "seconds": 6.93,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": true
+          }
+        ],
+        "routing": [
+          {
+            "seed": 42,
+            "seconds": 7.413,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": false
+          },
+          {
+            "seed": 314,
+            "seconds": 7.675,
+            "state": "rejected",
+            "literal_pass": false,
+            "strict_pass": false
+          }
+        ],
+        "order": [
+          {
+            "seed": 42,
+            "seconds": 8.312,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": true
+          },
+          {
+            "seed": 314,
+            "seconds": 6.84,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": true
+          }
+        ],
+        "time-slots": [
+          {
+            "seed": 42,
+            "seconds": 52.906,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": false
+          },
+          {
+            "seed": 314,
+            "seconds": 10.023,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": false
+          }
+        ]
+      },
+      "server_version": "0.40.6"
+    },
+    "8b": {
+      "model": "qwen3:8b",
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "jobs": 12,
+      "planned": 12,
+      "literal_pass": 12,
+      "strict_pass": 7,
+      "states": {
+        "succeeded": 12
+      },
+      "load_seconds": 1.34,
+      "quantization": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "8.2B",
+        "quantization_level": "Q4_K_M"
+      },
+      "resident_bytes": 5076072529,
+      "gpu_bytes": 5076072529,
+      "median_job_seconds": 13.4,
+      "job_seconds_range": [
+        6.465,
+        21.233
+      ],
+      "total_job_seconds": 163.66,
+      "pooled_eval_tokens_per_second": 23.6,
+      "call_reasons": {
+        "stop": 60
+      },
+      "memory": {
+        "minimum_free_pct": 32,
+        "median_free_pct": 34,
+        "before_free_pct": 73,
+        "before_swap_used_mib": 9405.94,
+        "peak_swap_used_mib": 9405.94,
+        "after_swap_used_mib": 9405.94,
+        "swap_out_mib": 0.0,
+        "swap_in_mib": 7.17,
+        "pressure_samples": {
+          "1": 161
+        },
+        "minimum_startup_disk_free_mib": 39951.1
+      },
+      "by_case": {
+        "backup": [
+          {
+            "seed": 42,
+            "seconds": 21.233,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": false
+          },
+          {
+            "seed": 314,
+            "seconds": 11.085,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": true
+          }
+        ],
+        "invoice": [
+          {
+            "seed": 42,
+            "seconds": 17.516,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": false
+          },
+          {
+            "seed": 314,
+            "seconds": 14.776,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": false
+          }
+        ],
+        "csv-stock": [
+          {
+            "seed": 42,
+            "seconds": 7.356,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": true
+          },
+          {
+            "seed": 314,
+            "seconds": 6.465,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": true
+          }
+        ],
+        "routing": [
+          {
+            "seed": 42,
+            "seconds": 14.247,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": true
+          },
+          {
+            "seed": 314,
+            "seconds": 12.561,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": true
+          }
+        ],
+        "order": [
+          {
+            "seed": 42,
+            "seconds": 12.531,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": true
+          },
+          {
+            "seed": 314,
+            "seconds": 9.505,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": true
+          }
+        ],
+        "time-slots": [
+          {
+            "seed": 42,
+            "seconds": 16.046,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": false
+          },
+          {
+            "seed": 314,
+            "seconds": 20.341,
+            "state": "succeeded",
+            "literal_pass": true,
+            "strict_pass": false
+          }
+        ]
+      },
+      "server_version": "0.40.6"
+    }
+  }
+}
